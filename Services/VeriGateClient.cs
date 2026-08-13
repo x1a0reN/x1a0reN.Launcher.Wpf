@@ -19,7 +19,8 @@ namespace X1a0reN.Launcher.Verification
         internal string Capability { get; set; }
         internal DateTime ExpiresAt { get; set; }
         internal CorePayloadDescriptor CorePayload { get; set; }
-        internal CorePayloadDescriptor SurvivalPayload { get; set; }
+        internal CorePayloadDescriptor SurvivalPayloadCustom { get; set; }
+        internal CorePayloadDescriptor SurvivalPayloadNormal { get; set; }
         internal List<ulong> ProtectedCharacterIds { get; set; }
         internal SoftwareAnnouncementDescriptor[] Announcements { get; set; }
     }
@@ -522,7 +523,10 @@ namespace X1a0reN.Launcher.Verification
                 Capability = value.capability ?? string.Empty,
                 ExpiresAt = expiresAt.ToUniversalTime(),
                 CorePayload = ParseCorePayload(envelope.software_data),
-                SurvivalPayload = ParseSurvivalPayload(envelope.software_data),
+                SurvivalPayloadCustom =
+                    ParseSurvivalPayloadCustom(envelope.software_data),
+                SurvivalPayloadNormal =
+                    ParseSurvivalPayloadNormal(envelope.software_data),
                 ProtectedCharacterIds =
                     ParseProtectedCharacterIds(envelope.software_data),
                 Announcements = SoftwareAnnouncementParser.Parse(
@@ -628,15 +632,28 @@ namespace X1a0reN.Launcher.Verification
             };
         }
 
-        private static CorePayloadDescriptor ParseSurvivalPayload(
+        private static CorePayloadDescriptor ParseSurvivalPayloadCustom(
             IDictionary<string, object> softwareData)
+        {
+            return ParsePayloadDescriptor(softwareData, "launcher.survival_payload_custom");
+        }
+
+        private static CorePayloadDescriptor ParseSurvivalPayloadNormal(
+            IDictionary<string, object> softwareData)
+        {
+            return ParsePayloadDescriptor(softwareData, "launcher.survival_payload_normal");
+        }
+
+        private static CorePayloadDescriptor ParsePayloadDescriptor(
+            IDictionary<string, object> softwareData,
+            string dataKey)
         {
             if (softwareData == null)
             {
                 return null;
             }
             object raw;
-            if (!softwareData.TryGetValue("launcher.survival_payload", out raw))
+            if (!softwareData.TryGetValue(dataKey, out raw))
             {
                 return null;
             }

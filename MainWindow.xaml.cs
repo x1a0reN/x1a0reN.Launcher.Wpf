@@ -643,7 +643,11 @@ namespace X1a0reN.Launcher
             _survivalEdition = DetermineSurvivalEdition(decision.Capability);
             _survivalProtectedIds =
                 decision.ProtectedCharacterIds ?? new List<ulong>();
-            byte[] payload = client.DownloadCorePayloadAsync(decision.SurvivalPayload)
+            CorePayloadDescriptor survivalPayload =
+                _survivalEdition == "releasea"
+                    ? decision.SurvivalPayloadCustom
+                    : decision.SurvivalPayloadNormal;
+            byte[] payload = client.DownloadCorePayloadAsync(survivalPayload)
                 .GetAwaiter()
                 .GetResult();
 #else
