@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.props" Condition="Exists('$(MSBuildToolsPath)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{C0E3569A-286C-40A4-9BCF-65854E6384D2}</ProjectGuid>
+    <ProjectTypeGuids>{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>X1a0reN.Launcher</RootNamespace>
+    <AssemblyName>x1a0reN.Launcher</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Game\ASWII.GameIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Protected|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\ProtectedRaw\</OutputPath>
+    <DefineConstants>TRACE;PROTECTED_RELEASE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(SurvivalEdition)' == 'survival' ">
+    <DefineConstants>$(DefineConstants);SURVIVAL_EDITION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Colors.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Icons.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Controls.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\LoginView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Injection\EmbeddedPayload.cs" />
+    <Compile Include="Injection\GameInjectionService.cs" />
+    <Compile Include="Injection\InjectionLog.cs" />
+    <Compile Include="Injection\MonoRemoteInjector.cs" />
+    <Compile Include="Services\LauncherDiagnostics.cs" />
+    <Compile Include="Services\CompilerReferencePack.cs" />
+    <Compile Include="Services\NativeSdkLoader.cs" />
+    <Compile Include="Services\PublicAnnouncementClient.cs" />
+    <Compile Include="Services\SoftwareAnnouncementParser.cs" />
+    <Compile Include="Services\VeriGateCredentialStore.cs" />
+    <Compile Include="Services\VeriGateClient.cs" />
+    <Compile Include="Services\VeriGateException.cs" />
+    <Compile Include="Services\VeriGateOptions.cs" />
+    <Compile Include="Views\LoginView.xaml.cs">
+      <DependentUpon>LoginView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.manifest" />
+    <None Include="Build\Refresh-EmbeddedPayload.ps1" />
+    <None Include="Build\Build-ProtectedRelease.ps1" />
+    <None Include="Build\ProtectedReleaseVerifier.cs" />
+    <None Include="Build\Verify-ProtectedRelease.ps1" />
+    <None Include=".config\dotnet-tools.json" />
+    <None Include="Assets\Game\ASSET_PROVENANCE.md" />
+    <None Include="Assets\Game\References\Class01.Purple.UserReference.png" />
+    <None Include="Assets\Game\References\Class02.Heavy.UserReference.png" />
+    <None Include="Assets\Game\References\Class03.Cyan.UserReference.png" />
+    <None Include="Assets\Game\Runners\Source\Runner.Purple.v2.Source.png" />
+    <None Include="Assets\Game\Runners\Source\Runner.Purple.v2.Matte.png" />
+    <None Include="Assets\Game\Runners\Source\Runner.Cyan.v2.Source.png" />
+    <None Include="Assets\Game\Runners\Source\Runner.Cyan.v2.Matte.png" />
+    <None Include="Assets\Game\Runners\Source\Runner.Heavy.v2.Source.png" />
+    <None Include="Assets\Game\Runners\Source\Runner.Heavy.v2.Matte.png" />
+    <None Include="Assets\Game\Runners\Animated\Source\Runner.Purple.RunSheet.v1.Source.png" />
+    <None Include="Assets\Game\Runners\Animated\Source\Runner.Purple.RunSheet.v1.Matte.png" />
+    <None Include="Assets\Game\Runners\Animated\Source\Runner.Cyan.RunSheet.v1.Source.png" />
+    <None Include="Assets\Game\Runners\Animated\Source\Runner.Cyan.RunSheet.v1.Matte.png" />
+    <None Include="Assets\Game\Runners\Animated\Source\Runner.Heavy.RunSheet.v1.Source.png" />
+    <None Include="Assets\Game\Runners\Animated\Source\Runner.Heavy.RunSheet.v1.Matte.png" />
+    <None Include="Assets\Game\Source\Login.bg_lay.png" />
+    <None Include="README.md" />
+    <None Include="Tests\MonoInjectorHarness\HelperPayload.cs" />
+    <None Include="Tests\MonoInjectorHarness\Invoke-Injection.ps1" />
+    <None Include="Tests\MonoInjectorHarness\MonoHost.cs" />
+    <None Include="Tests\MonoInjectorHarness\Run-Harness.ps1" />
+    <None Include="Tests\MonoInjectorHarness\TestPayload.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Native\verigate_sdk.dll">
+      <LogicalName>X1a0reN.Launcher.Native.verigate_sdk.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payload\0Harmony.dll">
+      <LogicalName>X1a0reN.Launcher.Payload.0Harmony.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payload\Mono.Cecil.dll">
+      <LogicalName>X1a0reN.Launcher.Payload.Mono.Cecil.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payload\BouncyCastle.Crypto.dll">
+      <LogicalName>X1a0reN.Launcher.Payload.BouncyCastle.Crypto.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CompilerReferences\UnityEngine.dll.gz">
+      <LogicalName>X1a0reN.Launcher.CompilerReferences.UnityEngine.dll.gz</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CompilerReferences\Assembly-CSharp.dll.gz">
+      <LogicalName>X1a0reN.Launcher.CompilerReferences.Assembly-CSharp.dll.gz</LogicalName>
+    </EmbeddedResource>
+    <Resource Include="Assets\Game\ASWII.GameIcon.ico" />
+    <Resource Include="Assets\Game\ASWII.GameIcon.png" />
+    <Resource Include="Assets\Game\ASWII.GameLogo.png" />
+    <Resource Include="Assets\Game\LoginBackground.jpg" />
+    <Resource Include="Assets\Game\Runners\Animated\Purple\Runner.Purple.Cycle.*.png" />
+    <Resource Include="Assets\Game\Runners\Animated\Cyan\Runner.Cyan.Cycle.*.png" />
+    <Resource Include="Assets\Game\Runners\Animated\Heavy\Runner.Heavy.Cycle.*.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

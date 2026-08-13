@@ -1,0 +1,19 @@
+# Build outputs
+bin/
+obj/
+artifacts/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET build caches
+*.AssemblyReference.cache
+*.CoreCompileInputs.cache
+
+# OS
+Thumbs.db
+Desktop.ini

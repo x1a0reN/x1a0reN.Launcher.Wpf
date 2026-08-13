@@ -1,0 +1,104 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <Color x:Key="Color.BackgroundBase">#0A0B0D</Color>
+    <Color x:Key="Color.BackgroundMain">#0E0F11</Color>
+    <Color x:Key="Color.BackgroundSidebar">#0B0C0E</Color>
+    <Color x:Key="Color.Surface">#141619</Color>
+    <Color x:Key="Color.SurfaceRaised">#1A1C20</Color>
+    <Color x:Key="Color.SurfaceHover">#202227</Color>
+    <Color x:Key="Color.SurfaceSelected">#282B30</Color>
+    <Color x:Key="Color.Input">#111316</Color>
+
+    <Color x:Key="Color.TextPrimary">#F4F2ED</Color>
+    <Color x:Key="Color.TextSecondary">#C8C7C3</Color>
+    <Color x:Key="Color.TextMuted">#8E9094</Color>
+    <Color x:Key="Color.TextSubtle">#66696E</Color>
+    <Color x:Key="Color.TextDisabled">#44474C</Color>
+
+    <Color x:Key="Color.BorderSubtle">#181A1D</Color>
+    <Color x:Key="Color.BorderDefault">#25272B</Color>
+    <Color x:Key="Color.BorderStrong">#36393F</Color>
+
+    <Color x:Key="Color.Brand500">#E04D3F</Color>
+    <Color x:Key="Color.Brand600">#CA4034</Color>
+    <Color x:Key="Color.Brand700">#AD342B</Color>
+    <Color x:Key="Color.BrandLight">#F08075</Color>
+
+    <Color x:Key="Color.Success">#23A55A</Color>
+    <Color x:Key="Color.Warning">#F0B232</Color>
+    <Color x:Key="Color.Danger">#F23F42</Color>
+    <Color x:Key="Color.Info">#3EA6FF</Color>
+
+    <SolidColorBrush x:Key="Brush.BackgroundBase" Color="{StaticResource Color.BackgroundBase}" />
+    <SolidColorBrush x:Key="Brush.BackgroundMain" Color="{StaticResource Color.BackgroundMain}" />
+    <SolidColorBrush x:Key="Brush.BackgroundSidebar" Color="{StaticResource Color.BackgroundSidebar}" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
+    <SolidColorBrush x:Key="Brush.SurfaceRaised" Color="{StaticResource Color.SurfaceRaised}" />
+    <SolidColorBrush x:Key="Brush.SurfaceHover" Color="{StaticResource Color.SurfaceHover}" />
+    <SolidColorBrush x:Key="Brush.SurfaceSelected" Color="{StaticResource Color.SurfaceSelected}" />
+    <SolidColorBrush x:Key="Brush.Input" Color="{StaticResource Color.Input}" />
+
+    <SolidColorBrush x:Key="Brush.TextPrimary" Color="{StaticResource Color.TextPrimary}" />
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="{StaticResource Color.TextSecondary}" />
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="{StaticResource Color.TextMuted}" />
+    <SolidColorBrush x:Key="Brush.TextSubtle" Color="{StaticResource Color.TextSubtle}" />
+    <SolidColorBrush x:Key="Brush.TextDisabled" Color="{StaticResource Color.TextDisabled}" />
+
+    <SolidColorBrush x:Key="Brush.BorderSubtle" Color="{StaticResource Color.BorderSubtle}" />
+    <SolidColorBrush x:Key="Brush.BorderDefault" Color="{StaticResource Color.BorderDefault}" />
+    <SolidColorBrush x:Key="Brush.BorderStrong" Color="{StaticResource Color.BorderStrong}" />
+
+    <SolidColorBrush x:Key="Brush.Brand500" Color="{StaticResource Color.Brand500}" />
+    <SolidColorBrush x:Key="Brush.Brand600" Color="{StaticResource Color.Brand600}" />
+    <SolidColorBrush x:Key="Brush.Brand700" Color="{StaticResource Color.Brand700}" />
+    <SolidColorBrush x:Key="Brush.BrandLight" Color="{StaticResource Color.BrandLight}" />
+    <SolidColorBrush x:Key="Brush.BrandSoft" Color="#24E04D3F" />
+    <SolidColorBrush x:Key="Brush.BrandBorder" Color="#5CE04D3F" />
+
+    <SolidColorBrush x:Key="Brush.Success" Color="{StaticResource Color.Success}" />
+    <SolidColorBrush x:Key="Brush.SuccessSoft" Color="#2423A55A" />
+    <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Color.Warning}" />
+    <SolidColorBrush x:Key="Brush.WarningSoft" Color="#24F0B232" />
+    <SolidColorBrush x:Key="Brush.Danger" Color="{StaticResource Color.Danger}" />
+    <SolidColorBrush x:Key="Brush.DangerSoft" Color="#24F23F42" />
+    <SolidColorBrush x:Key="Brush.Info" Color="{StaticResource Color.Info}" />
+    <SolidColorBrush x:Key="Brush.InfoSoft" Color="#243EA6FF" />
+
+    <LinearGradientBrush x:Key="Brush.BrandGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#E85A4C" Offset="0" />
+        <GradientStop Color="#E04D3F" Offset="0.55" />
+        <GradientStop Color="#C23B31" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.HeroGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#211816" Offset="0" />
+        <GradientStop Color="#171516" Offset="0.52" />
+        <GradientStop Color="#101113" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.LoginBackdrop" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#111214" Offset="0" />
+        <GradientStop Color="#0E0F11" Offset="0.58" />
+        <GradientStop Color="#0B0C0E" Offset="1" />
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="Brush.BrandBloom" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#42E04D3F" Offset="0" />
+        <GradientStop Color="#18E04D3F" Offset="0.5" />
+        <GradientStop Color="#00E04D3F" Offset="1" />
+    </RadialGradientBrush>
+
+    <FontFamily x:Key="Font.UI">Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="Font.Mono">Consolas</FontFamily>
+
+    <sys:Double x:Key="Size.TextMicro">11</sys:Double>
+    <sys:Double x:Key="Size.TextLabel">12</sys:Double>
+    <sys:Double x:Key="Size.TextHelper">13</sys:Double>
+    <sys:Double x:Key="Size.TextBody">14</sys:Double>
+    <sys:Double x:Key="Size.TextSmallTitle">16</sys:Double>
+    <sys:Double x:Key="Size.TextSectionTitle">20</sys:Double>
+    <sys:Double x:Key="Size.TextPageTitle">28</sys:Double>
+
+    <CornerRadius x:Key="Radius.Small">6</CornerRadius>
+    <CornerRadius x:Key="Radius.Medium">8</CornerRadius>
+    <CornerRadius x:Key="Radius.Large">12</CornerRadius>
+    <CornerRadius x:Key="Radius.XLarge">16</CornerRadius>
+</ResourceDictionary>
