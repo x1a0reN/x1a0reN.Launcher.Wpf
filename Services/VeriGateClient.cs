@@ -479,23 +479,32 @@ namespace X1a0reN.Launcher.Verification
                 client_instance = BuildClientInstance(includeDiagnostics),
                 checks = new[]
                 {
-                    new
-                    {
-                        capability = VeriGateOptions.Capability,
-                        resource = VeriGateOptions.Resource
-                    }
+#if SURVIVAL_EDITION
+                    new { capability = "survival.custom", resource = VeriGateOptions.Resource },
+                    new { capability = "survival.normal", resource = VeriGateOptions.Resource }
+#else
+                    new { capability = VeriGateOptions.Capability, resource = VeriGateOptions.Resource }
+#endif
                 }
             });
 
             string response = VerifyWithRetry(request);
 
             VerifyEnvelope envelope = serializer.Deserialize<VerifyEnvelope>(response);
+#if SURVIVAL_EDITION
+            if (envelope == null || envelope.decisions == null || envelope.decisions.Length != 2)
+#else
             if (envelope == null || envelope.decisions == null || envelope.decisions.Length != 1)
+#endif
             {
                 throw new VeriGateException(9);
             }
 
+#if SURVIVAL_EDITION
+            VerifyDecisionData value = PickSurvivalDecision(envelope.decisions);
+#else
             VerifyDecisionData value = envelope.decisions[0];
+#endif
             DateTime expiresAt;
             if (!DateTime.TryParse(
                 value.expires_at,
@@ -520,6 +529,21 @@ namespace X1a0reN.Launcher.Verification
                     envelope.announcements)
             };
         }
+
+#if SURVIVAL_EDITION
+        private static VerifyDecisionData PickSurvivalDecision(
+            VerifyDecisionData[] decisions)
+        {
+            foreach (VerifyDecisionData decision in decisions)
+            {
+                if (decision != null && decision.allowed)
+                {
+                    return decision;
+                }
+            }
+            return decisions[0];
+        }
+#endif
 
         private static object BuildClientInstance(bool includeDiagnostics)
         {
