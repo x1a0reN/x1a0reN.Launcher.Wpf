@@ -14,7 +14,7 @@ $projectPath = Join-Path $projectRoot 'x1a0reN.Launcher.Wpf.csproj'
 $toolManifest = Join-Path $projectRoot '.config\dotnet-tools.json'
 $frameworkReferencePath =
     'C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8'
-$expectedVersion = '0.1.22.0'
+$expectedVersion = '0.1.23.0'
 $obfuscarVersion = '2.2.50'
 
 if ([string]::IsNullOrWhiteSpace($DotNetPath)) {

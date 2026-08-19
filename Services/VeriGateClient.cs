@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -59,11 +61,20 @@ namespace X1a0reN.Launcher.Verification
         internal DateTime EntitlementExpiresAt { get; set; }
     }
 
+    internal sealed class AuthorizedClientResult
+    {
+        internal VeriGateClient Client { get; set; }
+        internal VerifyDecision Decision { get; set; }
+    }
+
     internal sealed class VeriGateClient : IDisposable
     {
         private const int TransientAttemptCount = 3;
+        private const int InitializationAttemptCount = 2;
         private static readonly Mutex ProcessMutex =
             new Mutex(false, VeriGateOptions.ProcessMutexName);
+        private static readonly Mutex PublicTrialProcessMutex =
+            new Mutex(false, VeriGateOptions.ProcessMutexName + ".PublicTrial");
         private static readonly string SessionScope =
             "launcher-" + System.Diagnostics.Process.GetCurrentProcess().Id +
             "-" + Guid.NewGuid().ToString("N");
@@ -140,6 +151,53 @@ namespace X1a0reN.Launcher.Verification
                     return new VeriGateClient(context);
                 }
             }
+        }
+
+        internal static async Task<AuthorizedClientResult> OpenAuthorizedAsync(
+            string directCard)
+        {
+            for (int attempt = 1; attempt <= InitializationAttemptCount; attempt++)
+            {
+                VeriGateClient client = null;
+                try
+                {
+                    InjectionLog.Write(
+                        "SDK authorization bootstrap started attempt=" + attempt +
+                        "/" + InitializationAttemptCount);
+                    client = Open(directCard);
+                    VerifyDecision decision = await client.AuthorizeAsync()
+                        .ConfigureAwait(false);
+                    InjectionLog.Write(
+                        "SDK authorization bootstrap succeeded attempt=" + attempt +
+                        "/" + InitializationAttemptCount);
+                    return new AuthorizedClientResult
+                    {
+                        Client = client,
+                        Decision = decision
+                    };
+                }
+                catch (Exception error)
+                {
+                    if (client != null)
+                    {
+                        client.Dispose();
+                    }
+                    bool retry =
+                        attempt < InitializationAttemptCount &&
+                        IsRecoverableInitializationFailure(error);
+                    InjectionLog.WriteException(
+                        "SDK authorization bootstrap failed attempt=" + attempt +
+                        "/" + InitializationAttemptCount +
+                        " retrying=" + retry,
+                        error);
+                    if (!retry)
+                    {
+                        throw;
+                    }
+                    await Task.Delay(750).ConfigureAwait(false);
+                }
+            }
+            throw new VeriGateException(7);
         }
 
         internal static string ListPublicSoftwareAnnouncements(string origin)
@@ -751,14 +809,50 @@ namespace X1a0reN.Launcher.Verification
                 ulong.TryParse(Convert.ToString(value), out result);
         }
 
+        private static bool IsRecoverableInitializationFailure(Exception error)
+        {
+            for (Exception current = error;
+                 current != null;
+                 current = current.InnerException)
+            {
+                var verification = current as VeriGateException;
+                if (verification != null)
+                {
+                    return verification.ErrorCode == 7 ||
+                        verification.ErrorCode == 8;
+                }
+                if (current is TimeoutException ||
+                    current is IOException ||
+                    current is UnauthorizedAccessException ||
+                    current is Win32Exception ||
+                    current is InvalidOperationException)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private static IDisposable EnterProcessLock()
+        {
+            return EnterProcessLock(ProcessMutex, "authorization");
+        }
+
+        private static IDisposable EnterPublicTrialProcessLock()
+        {
+            return EnterProcessLock(PublicTrialProcessMutex, "public_trial");
+        }
+
+        private static IDisposable EnterProcessLock(
+            Mutex processMutex,
+            string scope)
         {
             var stopwatch = Stopwatch.StartNew();
             bool acquired = false;
             bool abandoned = false;
             try
             {
-                acquired = ProcessMutex.WaitOne(30000, false);
+                acquired = processMutex.WaitOne(30000, false);
             }
             catch (AbandonedMutexException)
             {
@@ -769,14 +863,16 @@ namespace X1a0reN.Launcher.Verification
             {
                 InjectionLog.Write(
                     "SDK process mutex acquisition failed elapsed_ms=" +
-                    stopwatch.ElapsedMilliseconds);
-                throw new InvalidOperationException("等待同机网络验证会话超时。");
+                    stopwatch.ElapsedMilliseconds +
+                    " scope=" + scope);
+                throw new TimeoutException("等待同机网络验证会话超时。");
             }
             InjectionLog.Write(
                 "SDK process mutex acquired elapsed_ms=" +
                 stopwatch.ElapsedMilliseconds +
+                " scope=" + scope +
                 " abandoned=" + abandoned);
-            return new ProcessLock();
+            return new ProcessLock(processMutex);
         }
 
         private string CallJson(
@@ -877,7 +973,7 @@ namespace X1a0reN.Launcher.Verification
             string stage,
             PublicTrialOperation operation)
         {
-            using (EnterProcessLock())
+            using (EnterPublicTrialProcessLock())
             {
                 var stopwatch = Stopwatch.StartNew();
                 InjectionLog.Write(
@@ -1136,7 +1232,13 @@ namespace X1a0reN.Launcher.Verification
 
         private sealed class ProcessLock : IDisposable
         {
+            private readonly Mutex _mutex;
             private bool _released;
+
+            internal ProcessLock(Mutex mutex)
+            {
+                _mutex = mutex;
+            }
 
             public void Dispose()
             {
@@ -1144,7 +1246,7 @@ namespace X1a0reN.Launcher.Verification
                 {
                     return;
                 }
-                ProcessMutex.ReleaseMutex();
+                _mutex.ReleaseMutex();
                 _released = true;
             }
         }

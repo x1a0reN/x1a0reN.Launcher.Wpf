@@ -348,12 +348,14 @@ namespace X1a0reN.Launcher
                     10,
                     "正在初始化安全客户端",
                     "正在加载设备凭据与网络配置。");
-                nextClient = VeriGateClient.Open(e.LicenseKey);
                 _loginView.UpdateLaunchProgress(
                     14,
                     "正在验证访问许可",
                     "正在向服务器提交设备绑定与准入验证。");
-                VerifyDecision decision = await nextClient.AuthorizeAsync();
+                AuthorizedClientResult authorization =
+                    await VeriGateClient.OpenAuthorizedAsync(e.LicenseKey);
+                nextClient = authorization.Client;
+                VerifyDecision decision = authorization.Decision;
                 _loginView.SetAnnouncements(
                     BuildAnnouncementViewData(decision.Announcements));
                 if (!decision.Allowed)
